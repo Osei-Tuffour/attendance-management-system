@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Test Modal</title>
+  <style>
+    /* Raw times modal */
+    #rawTimesModal {
+      position: fixed;left:0;right:0;top:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:9999;
+    }
+    #rawTimesModal .panel {
+      width: 90%;
+      max-width: 800px;
+      max-height: 80vh;
+      background: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    #rawTimesModal .panel header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+    #rawTimesModal .panel header #rawTimesTitle{flex:1;min-width:0;max-width:calc(50% - 50px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    #rawTimesModal .panel .body{max-height:60vh;overflow:auto;font-size:13px}
+    #rawTimesModal .close{background:#e53e3e;color:#fff;border:none;border-radius:6px;padding:6px 10px;cursor:pointer}
+
+    /* Responsive styles for raw times modal */
+    @media (max-width: 767px) {
+      #rawTimesModal .panel {
+        width: 98%;
+        padding: 10px;
+        max-height: 90vh;
+      }
+      #rawTimesModal .panel header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+        margin-bottom: 15px;
+      }
+      #rawTimesModal .panel header #rawTimesTitle {
+        font-size: 12px;
+        width: 100%;
+        max-width: none;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        line-height: 1.1;
+      }
+      #rawTimesModal .panel .body {
+        max-height: 70vh;
+        font-size: 11px;
+        padding: 8px;
+      }
+      #rawTimesModal .panel .body table {
+        font-size: 11px;
+      }
+      #rawTimesModal .panel .body table th, #rawTimesModal .panel .body table td {
+        padding: 3px;
+      }
+      #rawTimesModal .close {
+        align-self: center;
+        padding: 6px 10px;
+        font-size: 12px;
+        margin-top: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Test Raw Times Modal</h1>
+  <p>Modal is open by default for testing.</p>
+
+  <!-- Raw times modal -->
+  <div id="rawTimesModal" role="dialog" aria-hidden="true">
+    <div class="panel">
+      <header>
+        <div id="rawTimesTitle"><strong>Raw Times for Very Long Employee Name That Should Cause Overlapping Without Fix</strong></div>
+        <div><button class="close" id="rawTimesClose">Close</button></div>
+      </header>
+      <div class="body" id="rawTimesBody">
+        <p>Modal body content here.</p>
+        <table style="width:100%; border-collapse:collapse;">
+          <thead><tr><th style="border:1px solid #ddd; padding:8px;">Date</th><th style="border:1px solid #ddd; padding:8px;">Check In</th></tr></thead>
+          <tbody><tr><td style="border:1px solid #ddd; padding:8px;">2023-10-01</td><td style="border:1px solid #ddd; padding:8px;">09:00</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('rawTimesClose').onclick = () => {
+      document.getElementById('rawTimesModal').style.display = 'none';
+    };
+  </script>
+</body>
+</html>

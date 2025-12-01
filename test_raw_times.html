@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Raw Times</title>
+</head>
+<body>
+    <h1>Test Raw Times Functionality</h1>
+    <button id="testRawTimes">Test Raw Times for Employee ID 1</button>
+    <div id="result"></div>
+
+    <script>
+        document.getElementById('testRawTimes').addEventListener('click', function() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Loading...';
+
+            fetch('dashboard.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'action=get_raw_times&employee_id=1&year=2024&month=1'
+            })
+            .then(response => {
+                console.log('Response status:', response.status);
+                return response.json();
+            })
+            .then(data => {
+                console.log('Response data:', data);
+                if (data.success) {
+                    resultDiv.innerHTML = '<h2>Success!</h2><pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                } else {
+                    resultDiv.innerHTML = '<h2>Error:</h2><p>' + (data.error || 'Unknown error') + '</p>';
+                }
+            })
+            .catch(error => {
+                console.error('Fetch error:', error);
+                resultDiv.innerHTML = '<h2>Fetch Error:</h2><p>' + error.message + '</p>';
+            });
+        });
+    </script>
+</body>
+</html>
